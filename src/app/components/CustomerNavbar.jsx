@@ -23,7 +23,7 @@ export default function CustomerNavbar() {
       <div className="flex justify-between bg-[#0B1F33] px-6 py-2 text-xs text-white">
         <span>Verified vendors • Secure payments • Quality materials</span>
         <div className="flex gap-4">
-          <Link href="/sign-up?role=vendor">Join as Seller</Link>
+          <Link href="/sell">Join as Seller</Link>
           <Link href="/sign-up?role=professional">Join as a professional</Link>
           <a href="#">Help centre</a>
         </div>

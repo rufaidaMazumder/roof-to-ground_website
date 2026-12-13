@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { emailOTP } from "better-auth/plugins";
+import { createAuthMiddleware, APIError } from "better-auth/api";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { sendEmail } from "./email";
@@ -12,7 +13,7 @@ export const auth = betterAuth({
     client,
   }),
 
-    user: {
+  user: {
     additionalFields: {
       role: { type: "string", required: false, defaultValue: "customer", input: true },
       phone: { type: "string", required: false, input: true },
@@ -24,6 +25,16 @@ export const auth = betterAuth({
       shopAddress: { type: "string", required: false, input: true },
       businessCategory: { type: "string", required: false, input: true },
     },
+  },
+
+  // NEW: runs before every auth request.
+  // Users can never change their own role after sign-up.
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path === "/update-user" && ctx.body?.role !== undefined) {
+        throw new APIError("FORBIDDEN", { message: "You cannot change your role" });
+      }
+    }),
   },
 
   databaseHooks: {

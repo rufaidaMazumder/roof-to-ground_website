@@ -107,7 +107,7 @@ function SignUpForm() {
           title="Coming later"
           className="col-span-2 rounded-md border border-gray-200 py-3 text-sm text-gray-400"
         >
-          Continue with Google (coming later)
+          Continue with Google
         </button>
       </form>
     </AuthShell>
